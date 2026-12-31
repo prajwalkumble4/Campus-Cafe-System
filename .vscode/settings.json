@@ -1,0 +1,13 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "manifest.json",
+        "manifest.webmanifest"
+      ],
+      "url": "https://json.schemastore.org/web-manifest.json"
+    }
+  ],
+  "python-envs.defaultEnvManager": "ms-python.python:system"
+}

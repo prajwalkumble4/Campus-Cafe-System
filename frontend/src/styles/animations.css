@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Campus Cafe App — Hardware-Accelerated Transitions & Signature Animations
+   Uses cubic-bezier(0.22, 1, 0.36, 1) and GPU properties only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Primary CTA Gradient Sheen Sweep
+   -------------------------------------------------------------------------- */
+.cta-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cta-sheen:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+/* --------------------------------------------------------------------------
+   2. Staggered Entrance for Menu, Order & KPI Grids (capped at first 8 items)
+   -------------------------------------------------------------------------- */
+@keyframes staggerFadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-grid > * {
+  animation: staggerFadeRise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-grid > *:nth-child(2) { animation-delay: 35ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 70ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 105ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 140ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 175ms; }
+.stagger-grid > *:nth-child(7) { animation-delay: 210ms; }
+.stagger-grid > *:nth-child(8) { animation-delay: 245ms; }
+.stagger-grid > *:nth-child(n + 9) { animation-delay: 260ms; }
+
+/* --------------------------------------------------------------------------
+   3. Cart Counter & Quantity Stepper Spring Pop
+   -------------------------------------------------------------------------- */
+@keyframes springPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.animate-spring-pop {
+  animation: springPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   4. Live Order Status & Active Queue Pulse Ring
+   -------------------------------------------------------------------------- */
+@keyframes status-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   5. Pickup OTP / Key Highlight Card Breathing Glow
+   -------------------------------------------------------------------------- */
+@keyframes otpCardGlow {
+  0%, 100% {
+    box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 0 0 0 var(--accent-border-tint, rgba(217, 83, 30, 0.16));
+  }
+  50% {
+    box-shadow: 0 10px 26px -4px var(--accent-border-tint, rgba(217, 83, 30, 0.28)), 0 0 0 2px var(--accent-border-tint, rgba(217, 83, 30, 0.22));
+  }
+}
+
+.animate-otp-glow {
+  animation: otpCardGlow 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   6. Fluid Modals, Drawers & Toasts
+   -------------------------------------------------------------------------- */
+@keyframes modalScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes drawerSlideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSlideInTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 200ms ease both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideInRight 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastSlideInTop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   7. Tactile Button & Card Utilities
+   -------------------------------------------------------------------------- */
+.tactile-btn {
+  transition: transform 160ms ease,
+              box-shadow 200ms ease,
+              background 200ms ease,
+              border-color 160ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   8. Reduced-Motion Accessibility Compliance
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .cta-sheen::after,
+  .stagger-grid > *,
+  .animate-spring-pop,
+  .animate-status-pulse,
+  .animate-otp-glow,
+  .animate-modal-in,
+  .animate-backdrop-in,
+  .animate-drawer-in,
+  .animate-toast-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}

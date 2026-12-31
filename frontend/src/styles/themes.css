@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Campus Cafe App — Centralized Role-Based Theme Tokens & Premium Surfaces
+   Strictly UI-only visual layer. Zero functional or routing side effects.
+   ========================================================================== */
+
+:root {
+  --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 12px 28px -6px rgba(15, 23, 42, 0.11), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+.dark {
+  --shadow-card: 0 4px 18px -2px rgba(0, 0, 0, 0.35), 0 2px 6px -1px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.48), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(17, 24, 39, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   A. User Dashboard (data-theme="user") — Artisanal Espresso & Roasted Amber
+   -------------------------------------------------------------------------- */
+[data-theme="user"] {
+  --bg-canvas: linear-gradient(180deg, #FAF8F5 0%, #F2EEE8 100%);
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4EFEA;
+  --border-subtle: rgba(28, 25, 23, 0.08);
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --gradient-primary: linear-gradient(135deg, #D9531E 0%, #F07B32 55%, #F59E0B 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #BE4414 0%, #D9531E 100%);
+  --gradient-header-accent: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+  --accent-solid: #D9531E;
+  --accent-soft-bg: #FFF3EB;
+  --accent-soft-text: #B83E10;
+  --shadow-glow: 0 8px 22px -4px rgba(217, 83, 30, 0.38);
+  --focus-ring: 0 0 0 3px rgba(217, 83, 30, 0.22);
+  --accent-border-tint: rgba(217, 83, 30, 0.28);
+}
+
+.dark [data-theme="user"],
+.dark[data-theme="user"] {
+  --bg-canvas: linear-gradient(180deg, #131110 0%, #1C1714 100%);
+  --bg-surface: #1F1B18;
+  --bg-subtle: #29231E;
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --text-primary: #FAF8F5;
+  --text-secondary: #B8AEA6;
+  --gradient-header-accent: linear-gradient(135deg, rgba(217, 83, 30, 0.18) 0%, rgba(245, 158, 11, 0.10) 100%);
+  --accent-soft-bg: rgba(217, 83, 30, 0.18);
+  --accent-soft-text: #FDBA74;
+  --glass-bg: rgba(26, 22, 19, 0.86);
+}
+
+/* --------------------------------------------------------------------------
+   B. Cafe Owner Dashboard (data-theme="owner") — Merchant Emerald & Deep Teal
+   -------------------------------------------------------------------------- */
+[data-theme="owner"] {
+  --bg-canvas: linear-gradient(180deg, #F2F9F6 0%, #E7F3EE 100%);
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E6F4EE;
+  --border-subtle: rgba(6, 78, 59, 0.09);
+  --text-primary: #0F1F1A;
+  --text-secondary: #3F5D54;
+  --gradient-primary: linear-gradient(135deg, #047857 0%, #059669 55%, #0D9488 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #065F46 0%, #047857 100%);
+  --gradient-header-accent: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  --accent-solid: #059669;
+  --accent-soft-bg: #ECFDF5;
+  --accent-soft-text: #065F46;
+  --shadow-glow: 0 8px 22px -4px rgba(5, 150, 105, 0.36);
+  --focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  --accent-border-tint: rgba(5, 150, 105, 0.30);
+}
+
+.dark [data-theme="owner"],
+.dark[data-theme="owner"] {
+  --bg-canvas: linear-gradient(180deg, #081713 0%, #0D221C 100%);
+  --bg-surface: #122B24;
+  --bg-subtle: #18382F;
+  --border-subtle: rgba(16, 185, 129, 0.18);
+  --text-primary: #FAF8F2;
+  --text-secondary: #9BB2A6;
+  --gradient-header-accent: linear-gradient(135deg, rgba(5, 150, 105, 0.20) 0%, rgba(13, 148, 136, 0.12) 100%);
+  --accent-soft-bg: rgba(16, 185, 129, 0.18);
+  --accent-soft-text: #A7F3D0;
+  --glass-bg: rgba(12, 32, 26, 0.86);
+}
+
+/* --------------------------------------------------------------------------
+   C. Admin Dashboard (data-theme="admin") — Executive Indigo & Cool Slate
+   -------------------------------------------------------------------------- */
+[data-theme="admin"] {
+  --bg-canvas: linear-gradient(180deg, #F4F6FC 0%, #E9EEF8 100%);
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #ECEFF8;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --gradient-primary: linear-gradient(135deg, #3730A3 0%, #4F46E5 55%, #6366F1 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+  --gradient-header-accent: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  --accent-solid: #4F46E5;
+  --accent-soft-bg: #EEF2FF;
+  --accent-soft-text: #3730A3;
+  --shadow-glow: 0 8px 22px -4px rgba(79, 70, 229, 0.38);
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.24);
+  --accent-border-tint: rgba(79, 70, 229, 0.30);
+}
+
+.dark [data-theme="admin"],
+.dark[data-theme="admin"] {
+  --bg-canvas: linear-gradient(180deg, #0A0F1E 0%, #0F172A 100%);
+  --bg-surface: #111827;
+  --bg-subtle: #1E293B;
+  --border-subtle: rgba(99, 102, 241, 0.20);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --gradient-header-accent: linear-gradient(135deg, rgba(79, 70, 229, 0.22) 0%, rgba(99, 102, 241, 0.12) 100%);
+  --accent-soft-bg: rgba(79, 70, 229, 0.20);
+  --accent-soft-text: #C7D2FE;
+  --glass-bg: rgba(15, 23, 42, 0.86);
+}
+
+/* --------------------------------------------------------------------------
+   Global Containment & Numeric Precision
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.premium-canvas {
+  background-image: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.premium-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.premium-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease,
+              border-color 220ms ease;
+}
+
+.premium-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--accent-border-tint);
+}
+
+.premium-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.premium-header-accent {
+  background: var(--gradient-header-accent);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Primary & Secondary CTA Buttons */
+.premium-btn-primary {
+  background-image: var(--gradient-primary);
+  background-size: 160% auto;
+  color: #FFFFFF;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 160ms ease,
+              box-shadow 200ms ease,
+              background-position 280ms ease,
+              background-image 200ms ease,
+              border-color 160ms ease;
+}
+
+.premium-btn-primary:hover:not(:disabled) {
+  background-image: var(--gradient-primary-hover);
+  background-position: right center;
+  transform: translateY(-1.5px);
+  box-shadow: var(--shadow-glow);
+}
+
+.premium-btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.premium-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  font-weight: 600;
+  transition: transform 160ms ease,
+              box-shadow 200ms ease,
+              background-color 180ms ease,
+              border-color 160ms ease;
+}
+
+.dark .premium-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.premium-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  transform: translateY(-1.5px);
+}
+
+.premium-btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Active & Idle Tabs / Category Pills */
+.premium-tab-active {
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: var(--shadow-glow);
+  transition: transform 160ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.premium-tab-idle {
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: transform 160ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.premium-tab-idle:hover {
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-soft-text);
+}
+
+.premium-sidebar-active {
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-soft-text);
+  border-left: 3px solid var(--accent-solid);
+  font-weight: 600;
+}
+
+/* Semantic Status Badges (Consistent Across All Themes) */
+.premium-badge-success {
+  color: #047857;
+  background-color: #ECFDF5;
+  border: 1px solid #A7F3D0;
+}
+
+.premium-badge-warning {
+  color: #B45309;
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+}
+
+.premium-badge-danger {
+  color: #BE123C;
+  background-color: #FFF1F2;
+  border: 1px solid #FECDD3;
+}
+
+.dark .premium-badge-success {
+  color: #6EE7B7;
+  background-color: rgba(6, 78, 59, 0.45);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.dark .premium-badge-warning {
+  color: #FCD34D;
+  background-color: rgba(120, 53, 15, 0.45);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.dark .premium-badge-danger {
+  color: #FDA4AF;
+  background-color: rgba(136, 19, 55, 0.45);
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+/* Inputs & Focus Rings */
+.premium-input {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.premium-input:focus-visible,
+[data-theme] input:focus-visible,
+[data-theme] select:focus-visible,
+[data-theme] textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Numeric Precision */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Global Modal / Dialog Backdrop Lock
+   Elevates all blurred modals/dialogs above sticky headers/footers (z-50)
+   and prevents background page scrolling or interaction while open.
+   -------------------------------------------------------------------------- */
+.fixed.inset-0[class*="backdrop-blur"],
+[role="dialog"].fixed.inset-0,
+[aria-modal="true"].fixed.inset-0 {
+  z-index: 90 !important;
+  overscroll-behavior: contain;
+}
+
+html:has(.fixed.inset-0[class*="backdrop-blur"]),
+html:has([role="dialog"]),
+html:has([aria-modal="true"]),
+body:has(.fixed.inset-0[class*="backdrop-blur"]),
+body:has([role="dialog"]),
+body:has([aria-modal="true"]) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}

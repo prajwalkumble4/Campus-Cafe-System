@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="theme-color" content="#000000" id="theme-color-meta" />
+    <meta name="description" content="Campus Cafe Pre-Ordering & Instant Pickup System - Skip the queue and pick up with your 4-digit OTP." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Campus Cafe" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Campus Cafe | Skip the Queue & Instant Pickup</title>
+    <!-- Default Theme: Strictly Light mode by default for any device when opened first -->
+    <script>
+      (function() {
+        try {
+          var mode = localStorage.getItem('campus_cafe_theme_mode');
+          var isDark = false;
+          if (mode === 'dark') {
+            isDark = true;
+          } else if (mode === 'system') {
+            isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          } else {
+            // Default on first open for any device is strictly Light mode!
+            isDark = false;
+          }
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+
+          // If splash already completed in this session, do not flash overlay
+          if (sessionStorage.getItem('campus_cafe_splash_shown')) {
+            var style = document.createElement('style');
+            style.innerHTML = '#startup-splash-overlay { display: none !important; }';
+            document.head.appendChild(style);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F6F5F2] dark:bg-[#111113] text-[#18181B] dark:text-[#FAF8F5] selection:bg-[#D95D24] selection:text-white transition-colors duration-200">
+    <!-- Instant 0ms Full Black Startup Splash Overlay with Official Logo -->
+    <div id="startup-splash-overlay" style="position:fixed;inset:0;background-color:#000000;z-index:999999;display:flex;align-items:center;justify-content:center;transition:opacity 0.4s ease;pointer-events:none;">
+      <div style="display:flex;align-items:center;justify-content:center;padding:1.5rem;">
+        <img src="/logo.png" alt="Campus Cafe" style="width:260px;max-width:85vw;height:auto;object-fit:contain;" />
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

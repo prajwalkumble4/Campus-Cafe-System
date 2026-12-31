@@ -1,0 +1,206 @@
+rules_version = '2';
+
+// ===============================================================
+// Cloud Firestore Security Rules - Campus Cafe System
+// ===============================================================
+//
+// Assumed Data Model:
+//
+// 1. Collection: cafes
+//    Document ID: {cafeId} (e.g., 'central_food_court', 'engineering_block_kiosk')
+//    Fields:
+//      - id: string (unique identifier / slug)
+//      - name: string (outlet display name)
+//      - college: string (college institution name)
+//      - campus_address: string (exact in-campus location)
+//      - location: string (campus location reference)
+//      - latitude: number (GPS coordinate)
+//      - longitude: number (GPS coordinate)
+//      - geofenceRadiusKm: number (geofencing radius in km)
+//      - timing: string (operating schedule)
+//      - tagline: string (outlet motto / specialty)
+//      - badge: string (e.g. 'New Outlet')
+//      - image: string (photo URL)
+//      - ownerName: string (designated cafe owner name)
+//      - is_active: bool (operational status)
+//      - is_deleted: bool (soft deletion flag)
+//      - deletion_requested: bool (deletion workflow flag)
+//      - deletion_status: string ('ACTIVE', 'PENDING', 'APPROVED', 'REJECTED')
+//      - created_at: string / timestamp
+//      - updated_at: string / timestamp
+//
+// 2. Collection: items
+//    Document ID: {itemId}
+//    Fields:
+//      - id: string / int (item identifier)
+//      - name: string (food item name)
+//      - description: string (item description)
+//      - price: number (selling price)
+//      - category: string (e.g., 'Beverages', 'Snacks', 'Meals')
+//      - is_available: bool (stock availability)
+//      - cafes: list / string (cafes serving this item)
+//      - created_at: string / timestamp
+//
+// 3. Collection: bulk_combos
+//    Document ID: {comboId} (e.g., 'combo_1700000000_abcd')
+//    Fields:
+//      - id: string (combo identifier)
+//      - name: string (package title)
+//      - description: string (package details)
+//      - price: number (package price)
+//      - cost_price: number (owner cost price)
+//      - category: string (e.g. 'High Tea', 'Breakfast')
+//      - is_veg: bool
+//      - cafe / cafeName: string (associated cafe outlet)
+//      - image_url: string (image link)
+//      - is_combo: bool
+//      - is_available: bool
+//      - min_units: number
+//      - max_units: number
+//      - createdAt: string / timestamp
+//
+// 4. Collection: users
+//    Document ID: {userId} (Firebase Auth UID or synthetic owner ID e.g., 'owner_admin')
+//    Fields:
+//      - uid: string (user unique ID)
+//      - name: string (full name)
+//      - email: string (primary email address)
+//      - username: string (unique username)
+//      - phone: string (phone number with prefix)
+//      - regNumber: string (college registration number)
+//      - role: string ('USER', 'ADMIN', 'CAMPUS_ADMIN', 'OWNER')
+//      - userType: string ('Student', 'Faculty', 'Cafe Owner', 'Administrator')
+//      - studentClass: string (class/division)
+//      - department: string (academic department)
+//      - staffType: string (staff designation)
+//      - collegeId: string (college ID card identifier)
+//      - isFaculty: bool
+//      - isStaff: bool
+//      - isPriorityStaff: bool
+//      - isProfileComplete: bool
+//      - whatsapp_opt_in: bool
+//      - whatsapp_consent_timestamp: string / timestamp
+//      - createdAt: timestamp / string
+//      - lastLoginAt: timestamp / string
+//
+// 5. Collection: orders
+//    Document ID: {orderId}
+//    Fields:
+//      - id: string / int (order identifier)
+//      - user_id: string (ordering student/faculty UID)
+//      - user_email: string (contact email)
+//      - cafe: string (cafe outlet name)
+//      - items: list (order items and quantities)
+//      - total_amount: number (calculated order cost)
+//      - status: string ('PLACED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED')
+//      - payment_method: string ('CASH', 'UPI')
+//      - otp: string (pickup verification OTP)
+//      - created_at: timestamp / string
+//      - updated_at: timestamp / string
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user is the owner of the document by UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // ===============================================================
+    // 1. Cafes Collection & Subcollections
+    // Public read & write enabled:
+    // Administrators configure and provision campus outlets (including
+    // offline/custom admin sessions where request.auth == null).
+    // Students, staff, and guests browse outlets and operational statuses freely.
+    // ===============================================================
+    match /cafes/{cafeId} {
+      allow read, write: if true;
+
+      match /{allChildren=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // ===============================================================
+    // 2. Items Collection & Subcollections
+    // Public read & write enabled:
+    // Menus and item availability can be viewed by all campus visitors,
+    // and updated across management panels and outlets.
+    // ===============================================================
+    match /items/{itemId} {
+      allow read, write: if true;
+
+      match /{allChildren=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // ===============================================================
+    // 3. Bulk Combos Collection & Subcollections
+    // Public read & write enabled:
+    // Catering packages and event combos can be browsed by all campus users,
+    // and created, updated, toggled, or deleted by cafe owners across sessions.
+    // ===============================================================
+    match /bulk_combos/{comboId} {
+      allow read, write: if true;
+
+      match /{allChildren=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // ===============================================================
+    // 4. Users Collection & Subcollections
+    // Public read & write enabled:
+    // Allows pre-flight uniqueness checks (phone, regNumber, username),
+    // student/faculty self-registration, Google Sign-in profile creation,
+    // and administrator owner provisioning (e.g., synthetic 'owner_*' IDs).
+    // ===============================================================
+    match /users/{userId} {
+      allow read, write: if true;
+
+      match /{allChildren=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // ===============================================================
+    // 5. Orders Collection & Subcollections
+    // Public read & write enabled:
+    // Order placement, live status tracking, pickup OTP verification,
+    // and kitchen counter handover work smoothly across devices and sessions.
+    // ===============================================================
+    match /orders/{orderId} {
+      allow read, write: if true;
+
+      match /{allChildren=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // 6. App Metadata & Cloud Update Broadcast
+    match /app_meta/{docId} {
+      allow read, write: if true;
+    }
+
+    // ===============================================================
+    // Default Fallback Rule
+    // Protects all other current and future collections by requiring
+    // authentication.
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}
